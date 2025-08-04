@@ -1,0 +1,42 @@
+<div class="dashboard-grid">
+
+  <!-- Carte des réclamations en attente -->
+  <div class="card card-pending">
+    <h3>Missions en attente</h3>
+    <div class="pending-count">{{ pendingMissions }}</div>
+  </div>
+
+  <!-- Graphe en ligne : évolution par semaine -->
+  <div class="card">
+    <h3>Évolution Hebdomadaire</h3>
+    <canvas baseChart
+            [datasets]="chartDataLine"
+            [labels]="chartLabelsLine"
+            [options]="{ responsive: true }"
+            [type]="'line'">
+    </canvas>
+  </div>
+
+  <!-- Graphe circulaire : répartition par type -->
+  <div class="card">
+    <h3>Types de Missions</h3>
+    <canvas baseChart
+            [datasets]="chartDataPie"
+            [labels]="chartLabelsPie"
+            [options]="{ responsive: true }"
+            [type]="'pie'">
+    </canvas>
+  </div>
+
+  <!-- Graphe doughnut : répartition par état -->
+  <div class="card">
+    <h3>Statuts des Missions</h3>
+    <canvas baseChart
+            [datasets]="chartDataDoughnut"
+            [labels]="chartLabelsDoughnut"
+            [options]="{ responsive: true }"
+            [type]="'doughnut'">
+    </canvas>
+  </div>
+
+</div>

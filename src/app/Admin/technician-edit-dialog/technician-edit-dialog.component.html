@@ -1,0 +1,28 @@
+<div class="dialog-content">
+  <h2>Modifier le technicien</h2>
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <div class="form-group">
+      <label for="name">Nom :</label>
+      <input id="name" formControlName="name" required placeholder="Entrez le nom" />
+      <span *ngIf="form.get('name')?.hasError('required') && form.get('name')?.touched" class="error">Le nom est requis</span>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email :</label>
+      <input id="email" formControlName="email" required placeholder="Entrez l'email" />
+      <span *ngIf="form.get('email')?.hasError('required') && form.get('email')?.touched" class="error">L'email est requis</span>
+      <span *ngIf="form.get('email')?.hasError('email') && form.get('email')?.touched" class="error">Email invalide</span>
+    </div>
+
+    <div class="form-group">
+      <label for="telephone">Téléphone :</label>
+      <input id="telephone" formControlName="telephone" required placeholder="Entrez le téléphone" />
+      <span *ngIf="form.get('telephone')?.hasError('required') && form.get('telephone')?.touched" class="error">Le téléphone est requis</span>
+    </div>
+
+    <div class="action-buttons">
+      <button type="submit" class="primary" [disabled]="!form.valid">💾 Enregistrer</button>
+      <button type="button" class="cancel" (click)="closeDialog()">❌ Annuler</button>
+    </div>
+  </form>
+</div>
